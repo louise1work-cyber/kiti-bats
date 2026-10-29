@@ -106,6 +106,19 @@ konsoleH show up there but are not reliably published, and a hostname typed as
 `kiti-bats.co.za` ends up at `kiti-bats.co.za.kiti-bats.co.za`. Use `@` for the
 bare domain.
 
+**Mail protection records (added 29 October 2026).** Two TXT records stop
+other people sending mail that pretends to be from `@kiti-bats.co.za`. Keep
+both:
+
+| Host | Value | What it does |
+|---|---|---|
+| `@` | `v=spf1 mx a include:spf.host-h.net ~all` | SPF: only xneelo's mail servers may send for the domain |
+| `_dmarc` | `v=DMARC1; p=none;` | DMARC: monitoring only, blocks nothing |
+
+xneelo allows only one SPF record on `@`. If a service ever needs to send as
+`@kiti-bats.co.za` (a contact form, a newsletter), add its `include:` to this
+record rather than creating a second one; xneelo refuses a second one anyway.
+
 ## Contact details on the site
 
 Nico Botha — 082 824 2213 — bothanic@gmail.com — Johannesburg.
